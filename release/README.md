@@ -58,8 +58,8 @@ This release is M1-M6 + M6b:
 - JavaScript/WebAssembly: `lykaonc-cli build for js program.lykaon`.
 - C-ABI plugins: `Load plugin NAME.`.
 - C library target: `lykaonc-cli build for library program.lykaon`.
-- Local package registry: `lykaon registry publish|add|status`.
-- `lykaon bindgen header.h` for C prototypes.
+- Local package registry: `lykaonc-cli registry publish|add|status`.
+- `lykaonc-cli bindgen header.h` for C prototypes.
 - Nine standard-library built-ins (math, hashing, base64, struct, process
   capture, map default, regex, raw TCP, mode/stdev).
 

@@ -69,8 +69,8 @@ sudo apt install build-essential
 
 | File | What it is |
 |---|---|
-| `lykaon-cli` | the interpreter: `run`, `repl`, `test`, package and registry commands |
-| `lykaonc-cli` | the compiler: `build`, native executables, C/Python/JS/library targets |
+| `lykaon-cli` | the interpreter: `run`, `repl`, `ui` |
+| `lykaonc-cli` | the compiler and tools: `build`, `run` (native), `test`, `check`, `fmt`, DAP `debug`, packages, registry, C/Python/JS/library targets |
 | `liblykaon_rt.a` | the runtime library the compiler links into native builds |
 | `install.sh` | the installer described above |
 | `LICENSE.md`, `LICENSES/` | license terms and third-party licenses |

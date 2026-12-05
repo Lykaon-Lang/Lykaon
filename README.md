@@ -204,14 +204,14 @@ separately so it stays TLS-free.
 - **Models**: `Predict`, accuracy/error/importance, `Save model`,
   `Load model`, vectors.
 - **Databases**: SQLite and PostgreSQL (cleartext/MD5/SCRAM-SHA-256 auth),
-  Add/Remove/Set/Load, transactions and `lykaon migrate`.
+  Add/Remove/Set/Load, transactions and `lykaonc-cli migrate`.
 - **Security and limits**: encryption, memory/time limits and the native
   permission sandbox.
 - **C, Python and JavaScript**: a C bridge (`Use C library`, `.stub.shelf`,
   `Share for C`), Python extension modules (`build for python`), a Python
   library bridge (`.py.shelf`), and JavaScript/WebAssembly (`build for js`).
-- **Packages and plugins**: a local package registry (`lykaon registry`),
-  `lykaon bindgen` for C headers, and C-ABI plugins (`Load plugin`).
+- **Packages and plugins**: a local package registry (`lykaonc-cli registry`),
+  `lykaonc-cli bindgen` for C headers, and C-ABI plugins (`Load plugin`).
 - **Tooling**: `lykaonc-cli lsp`, `doc`, `profile`, `outline`, `debug` (DAP),
   `test coverage`, JSON output modes and the 600-second fuzz harness.
 
@@ -237,7 +237,7 @@ runtime library and licenses.
   Add/Remove/Set/Load and transactions verified against a real PostgreSQL
   server. SCRAM-SHA-256 was verified with PostgreSQL 16 using
   `scram-sha-256` in `pg_hba.conf`.
-- **Sandbox**: `lykaon run safely` and `--isolate` enforce files/hosts/env/
+- **Sandbox**: `lykaonc-cli run safely` and `--isolate` enforce files/hosts/env/
   processes/limits; Windows AppContainer and wasm32-wasi are deferred.
 - **Tooling**: `lykaonc-cli debug` speaks the Debug Adapter Protocol
   (top-level statement breakpoints and statement stepping), and

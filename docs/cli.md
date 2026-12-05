@@ -125,9 +125,9 @@ Needs tools from git https://example.com/tools.git at version 1 point 2 point 0.
 ```
 
 ```
-lykaon-cli add <folder-or-url>       add a dependency (folder or git URL)
-lykaon-cli remove NAME               remove it
-lykaon-cli update [NAME]             clone/fetch, check out the pinned tag,
+lykaonc-cli add <folder-or-url>      add a dependency (folder or git URL)
+lykaonc-cli remove NAME              remove it
+lykaonc-cli update [NAME]            clone/fetch, check out the pinned tag,
                                      verify the checksum, refresh lykaon.lock
 ```
 
@@ -139,9 +139,9 @@ lykaon-cli update [NAME]             clone/fetch, check out the pinned tag,
 ## Local package registry (M6b)
 
 ```
-lykaon registry status [--registry DIR]
-lykaon registry publish <folder> [--registry DIR]
-lykaon registry add <name> [dest] [--registry DIR]
+lykaonc-cli registry status [--registry DIR]
+lykaonc-cli registry publish <folder> [--registry DIR]
+lykaonc-cli registry add <name> [dest] [--registry DIR]
 ```
 
 - `publish` packs a folder into `<name>/<version>.ship` and records its SHA-256
@@ -155,7 +155,7 @@ lykaon registry add <name> [dest] [--registry DIR]
 ## C headers: bindgen
 
 ```
-lykaon bindgen header.h [out.stub.shelf]
+lykaonc-cli bindgen header.h [out.stub.shelf]
 ```
 
 Reads simple C prototypes (`int`, `long long`, `double`, `char *`, `void`) and
@@ -165,7 +165,7 @@ writes Lykaon `C function ... as ... takes ... gives ...` declarations (a
 ## Benchmarks
 
 ```
-lykaon-cli bench
+lykaonc-cli bench
 ```
 
 Runs the benchmark programs in `Lykaon/benchmarks/` — compile time measured

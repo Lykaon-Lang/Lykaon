@@ -68,8 +68,10 @@ lykaonc-cli build for js      input.lykaon [outdir]   # writes <stem>.wasm + loa
   loader; a browser or Node calls `run()`.
 
 The C/Python/JavaScript bridges, plugins and the M6b built-ins run on the
-interpreter path. A native build of a program that uses them falls back to the
-embedded evaluator, as documented in `docs/C_ABI.md` and
+interpreter path. Native lowering is all-or-nothing: a native build of a
+program that uses them still produces a standalone executable, but it embeds
+the evaluator. `build` prints which path was used (`machine code` or
+`embedded evaluator: reason`), as documented in `docs/C_ABI.md` and
 `docs/unsafe-boundary.md`.
 
 The output is a standalone executable for the host platform: `.exe` on Windows,
@@ -173,7 +175,7 @@ separately from execution, median of 10 runs with a warm-up, and a checksum of
 the program's output printed on every run so you can verify results yourself.
 
 The bundle contains one honest recursion stress test (`recursion.lykaon`, naive
-Fibonacci) and its Rust reference source (`reference/recursion.rs`). `lykaon
+Fibonacci) and its Rust reference source (`reference/recursion.rs`). `lykaonc-cli
 bench` needs the Rust reference executable built first:
 
 ```

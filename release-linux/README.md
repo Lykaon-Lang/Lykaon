@@ -95,8 +95,10 @@ Version 0.3.0 is the M1-M6 + M6b release:
   capture, map default, regex, raw TCP, mode/stdev).
 
 The bridges and built-ins run on the interpreter path (`lykaon-cli run
---interpret`), exactly as documented; native builds of programs that use them
-fall back to the embedded evaluator.
+--interpret`), exactly as documented. Native lowering is all-or-nothing: a
+native build of a program that uses them still produces a standalone
+executable, but it embeds the evaluator. `lykaonc-cli build` prints which path
+was used (`machine code` or `embedded evaluator: reason`).
 
 ## Verify the download (optional)
 

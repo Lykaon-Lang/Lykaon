@@ -64,8 +64,10 @@ This release is M1-M6 + M6b:
   capture, map default, regex, raw TCP, mode/stdev).
 
 The bridges, plugins, registry and built-ins run on the interpreter path
-(`lykaon-cli run --interpret program.lykaon`); native builds of programs that
-use them fall back to the embedded evaluator.
+(`lykaon-cli run --interpret program.lykaon`). Native lowering is
+all-or-nothing: a native build of a program that uses them still produces a
+standalone executable, but it embeds the evaluator. `lykaonc-cli build`
+prints which path was used (`machine code` or `embedded evaluator: reason`).
 
 ## VS Code
 

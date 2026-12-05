@@ -462,7 +462,8 @@ Limit time 10 seconds.
   (cleartext/MD5/SCRAM-SHA-256 auth; real-server
   Add/Remove/Set/Load/transactions), encryption, limits, the
   native permission sandbox, `lykaon lsp`, `lykaon doc`, `lykaon profile`,
-  `lykaon outline`, JSON output modes and `lykaon migrate` are implemented.
+  `lykaon outline`, `lykaon debug` (DAP), `lykaon test coverage`, JSON output
+  modes and `lykaon migrate` are implemented.
 - **WebAssembly**: the browser playground runs the interpreter compiled to
   wasm32; native Lykaon-to-wasm output and the WASI sandbox are deferred.
 - **Windows AppContainer** and **wasm32-wasi** isolation are deferred.

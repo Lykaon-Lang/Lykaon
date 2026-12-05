@@ -203,8 +203,8 @@ separately so it stays TLS-free.
 - **Charts**: `Plot` as dots/bars/line, SVG and deterministic PNG.
 - **Models**: `Predict`, accuracy/error/importance, `Save model`,
   `Load model`, vectors.
-- **Databases**: SQLite and PostgreSQL (MD5 auth), Add/Remove/Set/Load,
-  transactions and `lykaon migrate`.
+- **Databases**: SQLite and PostgreSQL (cleartext/MD5/SCRAM-SHA-256 auth),
+  Add/Remove/Set/Load, transactions and `lykaon migrate`.
 - **Security and limits**: encryption, memory/time limits and the native
   permission sandbox.
 - **C, Python and JavaScript**: a C bridge (`Use C library`, `.stub.shelf`,
@@ -212,8 +212,8 @@ separately so it stays TLS-free.
   library bridge (`.py.shelf`), and JavaScript/WebAssembly (`build for js`).
 - **Packages and plugins**: a local package registry (`lykaon registry`),
   `lykaon bindgen` for C headers, and C-ABI plugins (`Load plugin`).
-- **Tooling**: `lykaon lsp`, `lykaon doc`, `lykaon profile`, `lykaon outline`,
-  JSON output modes and the 600-second fuzz harness.
+- **Tooling**: `lykaonc-cli lsp`, `doc`, `profile`, `outline`, `debug` (DAP),
+  `test coverage`, JSON output modes and the 600-second fuzz harness.
 
 ## Status and limits
 

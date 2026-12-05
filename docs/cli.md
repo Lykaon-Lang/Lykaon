@@ -4,18 +4,25 @@ Two programs come with a release:
 
 | Program | Role |
 |---|---|
-| `lykaon-cli` (`lykaon-cli.exe` on Windows) | the interpreter front end: run, repl, ui, package and registry commands |
-| `lykaonc-cli` (`lykaonc-cli.exe` on Windows) | the compiler front end: build native executables and library targets |
+| `lykaon-cli` (`lykaon-cli.exe` on Windows) | the interpreter front end: `run`, `repl`, `ui` |
+| `lykaonc-cli` (`lykaonc-cli.exe` on Windows) | the compiler front end: build native executables, run/test/check/format, tools, packages and registry |
 
 ## Running programs
 
 ```
-lykaon-cli run program.lykaon          run a program
-lykaon-cli run --native program.lykaon run through the native path
-lykaon-cli repl                        interactive read-eval-print loop
-lykaon-cli ui                          open the compiler UI (GUI build)
-lykaon-cli test program.lykaon         run the Test sentences in a file
+lykaon-cli run program.lykaon               run a program (interpreter)
+lykaonc-cli run program.lykaon              run through the native path
+lykaonc-cli run --interpret program.lykaon  force the interpreter
+lykaon-cli repl                             interactive read-eval-print loop
+lykaon-cli ui                               open the compiler UI (GUI build)
+lykaonc-cli test program.lykaon             run the Test sentences in a file
+lykaonc-cli test coverage [--min N]         sentence coverage of the tests
+lykaonc-cli debug program.lykaon            DAP debug adapter over stdio
 ```
+
+`test coverage` counts sentences, not lines or branches. `debug` speaks the
+Debug Adapter Protocol; breakpoints are top-level statement lines, and an
+indented breakpoint is reported unverified.
 
 - `Ask` reads from the keyboard when stdin is a terminal; when stdin is not a
   terminal, `Ask` fails with *no person here* and `For each line in input.`
@@ -41,7 +48,8 @@ lykaonc-cli build fast hello.lykaon hello.exe
 
 `build` prints the optimizer report (contract prover, constant folding, inlining,
 dead code, bounds-check elimination, devirtualization, whole-program passes) —
-one line per pass with its change count.
+one line per pass with its change count. It also prints whether the program was
+lowered to machine code or embeds the evaluator, with the reason.
 
 ### Library and bridge targets (M6)
 

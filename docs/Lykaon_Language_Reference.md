@@ -458,13 +458,13 @@ Limit time 10 seconds.
 
 - The language core, data and ownership, native compilation, servers,
   concurrency, files, formats and networking are implemented.
-- Data tables, SVG + PNG charts, classical ML, SQLite/PostgreSQL (MD5 auth;
-  real-server Add/Remove/Set/Load/transactions), encryption, limits, the
+- Data tables, SVG + PNG charts, classical ML, SQLite/PostgreSQL
+  (cleartext/MD5/SCRAM-SHA-256 auth; real-server
+  Add/Remove/Set/Load/transactions), encryption, limits, the
   native permission sandbox, `lykaon lsp`, `lykaon doc`, `lykaon profile`,
   `lykaon outline`, JSON output modes and `lykaon migrate` are implemented.
 - **WebAssembly**: the browser playground runs the interpreter compiled to
   wasm32; native Lykaon-to-wasm output and the WASI sandbox are deferred.
-- **PostgreSQL SCRAM-SHA-256** is not implemented yet; MD5 auth works.
 - **Windows AppContainer** and **wasm32-wasi** isolation are deferred.
 
 Lykaon is **source-available, not open source**: free for personal use and for

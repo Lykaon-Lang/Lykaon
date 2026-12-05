@@ -224,17 +224,25 @@ runtime library and licenses.
 
 - **Performance** is not yet a focus; correctness and byte-exact
   interpreter/native output come first.
-- **Bridges and built-ins** (C, Python, JavaScript, plugins, the registry and
-  the M6b standard-library built-ins) run on the interpreter path, for example
-  `lykaon-cli run --interpret program.lykaon`. Native builds of programs that
-  use them fall back to the embedded evaluator.
+- **Native lowering is all-or-nothing.** Programs the scalar backend lowers
+  become machine code. Programs that use the C, Python or JavaScript bridges,
+  plugins, the registry, the M6b standard-library built-ins, or other
+  not-yet-lowered shapes still produce a standalone native executable, but it
+  embeds the evaluator. `lykaonc-cli build` prints which path was used
+  (`machine code ...` or `embedded evaluator: reason`). Use `lykaon-cli run`
+  to choose the interpreter explicitly.
 - **WebAssembly**: the browser playground runs the interpreter compiled to
   wasm32; native Lykaon-to-wasm output and the WASI sandbox are deferred.
-- **PostgreSQL**: MD5 auth and Add/Remove/Set/Load/transactions are verified
-  against a real server; SCRAM-SHA-256 is not implemented yet.
+- **PostgreSQL**: cleartext, MD5 and SCRAM-SHA-256 authentication work, with
+  Add/Remove/Set/Load and transactions verified against a real PostgreSQL
+  server. SCRAM-SHA-256 was verified with PostgreSQL 16 using
+  `scram-sha-256` in `pg_hba.conf`.
 - **Sandbox**: `lykaon run safely` and `--isolate` enforce files/hosts/env/
   processes/limits; Windows AppContainer and wasm32-wasi are deferred.
-- **Tooling**: `lykaon debug`/DAP and `lykaon test coverage` are not finished.
+- **Tooling**: `lykaonc-cli debug` speaks the Debug Adapter Protocol
+  (top-level statement breakpoints and statement stepping), and
+  `lykaonc-cli test coverage` reports sentence coverage, not line or branch
+  coverage. Both are implemented and tested.
 
 Lykaon is **source-available, not open source**: free for personal use and for
 organizations under USD 1,000,000 annual revenue. See
